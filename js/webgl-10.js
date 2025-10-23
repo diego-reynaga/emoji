@@ -93,6 +93,10 @@ var cuadrado8, cuadrado8Color;
 var cuadrado9, cuadrado9Color;
 var cuadrado10, cuadrado10Color;
 
+var cuadrado4Abierto, cuadrado4AbiertoColor;
+var cuadrado6Abierto, cuadrado6AbiertoColor;
+var cuadrado7Horizontal, cuadrado7HorizontalColor;
+
 function iniciarBuffers() {
     //... puntos del cuadrado
     cua1 = puntosPoligono([
@@ -475,6 +479,70 @@ function iniciarBuffers() {
     ], 7);
     cuadrado10Color = colorPoligono([1.0, 0.4, 0.4, 1.0], 7);
 
+
+    cuadrado4Abierto = puntosPoligono([
+        2.0, 5.0, 0.0,
+        4.0, 5.0, 0.0,
+        2.0, 4.0, 0.0,
+        4.0, 4.0, 0.0,
+        2.0, 4.0, 0.0,
+        5.0, 4.0, 0.0,
+        2.0, 0.0, 0.0,
+        5.0, 0.0, 0.0
+    ], 8);
+    cuadrado4AbiertoColor = colorPoligono([0.6, 0.4, 0.2, 1.0], 8);
+
+    cuadrado6Abierto = puntosPoligono([
+        2.0, 8.0, 0.0,
+        5.0, 8.0, 0.0,
+        2.0, 7.0, 0.0,
+        5.0, 7.0, 0.0,
+        2.0, 7.0, 0.0,
+        6.0, 7.0, 0.0,
+        2.0, 6.0, 0.0,
+        6.0, 6.0, 0.0,
+        5.0, 6.0, 0.0,
+        7.0, 6.0, 0.0,
+        5.0, 5.0, 0.0,
+        7.0, 5.0, 0.0,
+        6.0, 5.0, 0.0,
+        8.0, 5.0, 0.0,
+        6.0, 4.0, 0.0,
+        8.0, 4.0, 0.0
+    ], 16);
+    cuadrado6AbiertoColor = colorPoligono([0.6, 0.4, 0.2, 1.0], 16);
+
+    cuadrado7Horizontal = puntosPoligono([
+    5.0, -4.0, 0.0,
+    5.0, -6.0, 0.0,
+    4.0, -4.0, 0.0,
+    4.0, -6.0, 0.0,
+    4.0, -4.0, 0.0,
+    4.0, -7.0, 0.0,
+    3.0, -4.0, 0.0,
+    3.0, -7.0, 0.0,
+    3.0, -6.0, 0.0,
+    3.0, -8.0, 0.0,
+    1.0, -6.0, 0.0,
+    1.0, -8.0, 0.0,
+    1.0, -7.0, 0.0,
+    1.0, -5.0, 0.0,
+    0.0, -7.0, 0.0,
+    0.0, -5.0, 0.0,
+    0.0, -6.0, 0.0,
+    0.0, -8.0, 0.0,
+    -2.0, -6.0, 0.0,
+    -2.0, -8.0, 0.0,
+    -2.0, -7.0, 0.0,
+    -2.0, -4.0, 0.0,
+    -3.0, -7.0, 0.0,
+    -3.0, -4.0, 0.0,
+    -3.0, -6.0, 0.0,
+    -4.0, -4.0, 0.0,
+    -4.0, -6.0, 0.0
+], 27);
+cuadrado7HorizontalColor = colorPoligono([0.6, 0.4, 0.2, 1.0], 27);
+
 }
 var mvMatriz = mat4.create();
 var pMatriz = mat4.create();
@@ -498,19 +566,6 @@ function poligono(pPoligono, pPoligonoC, pTraslacion, pAngulo, pEjeRotacion, pEs
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, pPoligono.numItems);
 }
 
-var mvMatrizPila = [];
-function mvApilarMatriz() {
-    var copiar = mat4.create();
-    mat4.set(mvMatriz, copiar);
-    mvMatrizPila.push(copiar);
-}
-function mvDesapilarMatriz() {
-    if (mvMatrizPila.length == 0) {
-        throw "Invalid popMatrix!";
-    }
-    mvMatriz = mvMatrizPila.pop();
-}
-
 // Variables para la cara/fondo
 var traslacionCuadrilatero = 0;
 
@@ -531,6 +586,10 @@ var rotacionTotal = 360 * vueltasOjos;
 var rotacionOjoIzq = rotacionTotal;
 var rotacionOjoDer = -rotacionTotal;
 var velocidadRotacionOjos = 90;
+
+var ojosAbiertos = false;
+var bocaHorizontal = false;
+var expresionNeutral = true;
 
 // Variables para el corazón
 var traslacionCorazonEnY = 20.0;
@@ -558,14 +617,29 @@ function dibujarEscena() {
 
 
     if (mostrarOjos) {
+        // Ojo izquierdo siempre igual
         poligono(cuadrado3, cuadrado3Color, [traslacionOjoIzq, 0.0, -40.0], rotacionOjoIzq * Math.PI / 180, [0.0, 1.0, 0.0], [1.0, 1.0, 1.0]);
-        poligono(cuadrado4, cuadrado4Color, [traslacionOjoDer, 0.0, -40.0], rotacionOjoDer * Math.PI / 180, [0.0, 1.0, 0.0], [1.0, 1.0, 1.0]);
         poligono(cuadrado5, cuadrado5Color, [traslacionOjoIzq, 0.0, -40.0], rotacionOjoIzq * Math.PI / 180, [0.0, 1.0, 0.0], [1.0, 1.0, 1.0]);
-        poligono(cuadrado6, cuadrado6Color, [traslacionOjoDer, 0.0, -40.0], rotacionOjoDer * Math.PI / 180, [0.0, 1.0, 0.0], [1.0, 1.0, 1.0]);
+
+        // Ojo derecho cambia según estado
+        if (ojosAbiertos) {
+            poligono(cuadrado4Abierto, cuadrado4AbiertoColor, [traslacionOjoDer, 0.0, -40.0], rotacionOjoDer * Math.PI / 180, [0.0, 1.0, 0.0], [1.0, 1.0, 1.0]);
+            poligono(cuadrado6Abierto, cuadrado6AbiertoColor, [traslacionOjoDer, 0.0, -40.0], rotacionOjoDer * Math.PI / 180, [0.0, 1.0, 0.0], [1.0, 1.0, 1.0]);
+        } else {
+            poligono(cuadrado4, cuadrado4Color, [traslacionOjoDer, 0.0, -40.0], rotacionOjoDer * Math.PI / 180, [0.0, 1.0, 0.0], [1.0, 1.0, 1.0]);
+            poligono(cuadrado6, cuadrado6Color, [traslacionOjoDer, 0.0, -40.0], rotacionOjoDer * Math.PI / 180, [0.0, 1.0, 0.0], [1.0, 1.0, 1.0]);
+        }
     }
     if (mostrarCuadrado7) {
-        poligono(cuadrado7, cuadrado7Color, [0.0, traslacionEnY, -40.0], rotarBoca * Math.PI / 180, [0.0, 0.0, 1.0], [1.0, 1.0, 1.0]);
+    if (bocaHorizontal) {
+        // Usar la boca horizontal predefinida
+        poligono(cuadrado7Horizontal, cuadrado7HorizontalColor, [0.0, traslacionEnY, -40.0], rotarBoca * Math.PI / 180, [0.0, 0.0, 1.0], [1.0, 1.0, 1.0]);
+    } else {
+        // Usar la boca original
+        poligono(cuadrado7, cuadrado7Color, [0.0, traslacionEnY, -40.0], 
+                 rotarBoca * Math.PI / 180, [0.0, 0.0, 1.0], [1.0, 1.0, 1.0]);
     }
+}
     // brillos
     poligono(cuadrado11, cuadrado11Color, [0.0, 0.0, -90.0 + traslacionCuadrilatero], 0.0, [0.0, 0.0, 1.0], [1.0, 1.0, 1.0]);
     poligono(cuadrado12, cuadrado12Color, [0.0, 0.0, -90.0 + traslacionCuadrilatero], 0.0, [0.0, 0.0, 1.0], [1.0, 1.0, 1.0]);
@@ -612,43 +686,55 @@ function animacion() {
                 traslacionEnY = 0.0;
                 rotarBoca = 0.0;
                 mostrarOjos = true;
-                traslacionEnX = 20.0;
             }
         }
 
         if (mostrarOjos) {
-    // Ojo izquierdo (desde izquierda)
-    if (traslacionOjoIzq < 0.0) {
-        traslacionOjoIzq += (5 * lapso) / 1000.0;
-        // Proporcional a la traslación, como la boca
-        rotacionOjoIzq = rotacionTotal * (Math.abs(traslacionOjoIzq) / 20.0);
-        if (traslacionOjoIzq >= 0.0) {
-            traslacionOjoIzq = 0.0;
-            rotacionOjoIzq = 0.0;
-        }
-    }
-    
-    // Ojo derecho (desde derecha)
-    if (traslacionOjoDer > 0.0) {
-        traslacionOjoDer -= (5 * lapso) / 1000.0;
-        // Proporcional a la traslación, pero en sentido negativo
-        rotacionOjoDer = -rotacionTotal * (Math.abs(traslacionOjoDer) / 20.0);
-        if (traslacionOjoDer <= 0.0) {
-            traslacionOjoDer = 0.0;
-            rotacionOjoDer = 0.0;
-        }
-    }
-    
-    // Verificar si ambos ojos llegaron para comenzar animación del corazón
-    if (traslacionOjoIzq == 0.0 && traslacionOjoDer == 0.0) {
-        if (!corazonIniciado) {
-            mostrarCorazon = true;
-            traslacionCorazonEnY = 20.0;
-            corazonIniciado = true;
-        }
-    }
-}
+            // Ojo izquierdo (desde izquierda)
+            if (traslacionOjoIzq < 0.0) {
+                traslacionOjoIzq += (5 * lapso) / 1000.0;
+                // Proporcional a la traslación, como la boca
+                rotacionOjoIzq = rotacionTotal * (Math.abs(traslacionOjoIzq) / 20.0);
+                if (traslacionOjoIzq >= 0.0) {
+                    traslacionOjoIzq = 0.0;
+                    rotacionOjoIzq = 0.0;
+                }
+            }
 
+            // Ojo derecho (desde derecha)
+            if (traslacionOjoDer > 0.0) {
+                traslacionOjoDer -= (5 * lapso) / 1000.0;
+                // Proporcional a la traslación, pero en sentido negativo
+                rotacionOjoDer = -rotacionTotal * (Math.abs(traslacionOjoDer) / 20.0);
+                if (traslacionOjoDer <= 0.0) {
+                    traslacionOjoDer = 0.0;
+                    rotacionOjoDer = 0.0;
+                }
+            }
+
+            // Verificar si ambos ojos llegaron para comenzar animación del corazón
+            if (traslacionOjoIzq == 0.0 && traslacionOjoDer == 0.0) {
+                if (!corazonIniciado) {
+                    mostrarCorazon = true;
+                    traslacionCorazonEnY = 20.0;
+                    corazonIniciado = true;
+                }
+            }
+        }
+
+
+        if (mostrarCorazon && expresionNeutral) {
+            ojosAbiertos = true;
+            bocaHorizontal = true;
+            expresionNeutral = false;
+        }
+        if (mostrarCorazon && traslacionCorazonEnY <= 0.0) {
+            if (ojosAbiertos || bocaHorizontal) {
+                ojosAbiertos = false;
+                bocaHorizontal = false;
+                expresionNeutral = true;
+            }
+        }
 
         if (mostrarCorazon && traslacionCorazonEnY > 0.0) {
             traslacionCorazonEnY -= (6 * lapso) / 1000.0;
@@ -728,6 +814,10 @@ function reiniciarAnimacion(tiempoActual) {
     temporizadorParpadeo = 0;
     parpadeosHechos = 0;
     faseParpadeo = 0;
+
+    ojosAbiertos = false;
+    bocaHorizontal = false;
+    expresionNeutral = true;
 
     colorCara = 2; // amarillo inicial
 
